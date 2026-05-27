@@ -1,0 +1,61 @@
+erDiagram
+    USERS ||--o{ APPLICATIONS : "submits"
+    USERS ||--o{ BOOKMARKS : "creates"
+    USERS ||--o{ DOCUMENTS : "uploads"
+    COMPANIES ||--o{ JOBS : "posts"
+    CATEGORIES ||--o{ JOBS : "categorizes"
+    JOBS ||--o{ APPLICATIONS : "receives"
+    JOBS ||--o{ BOOKMARKS : "has"
+
+    USERS {
+        VARCHAR id PK
+        VARCHAR name
+        VARCHAR email "UNIQUE"
+        TEXT password
+        VARCHAR role
+    }
+    COMPANIES {
+        VARCHAR id PK
+        VARCHAR name
+        VARCHAR location
+        TEXT description
+    }
+    CATEGORIES {
+        VARCHAR id PK
+        VARCHAR name
+    }
+    JOBS {
+        VARCHAR id PK
+        VARCHAR company_id FK
+        VARCHAR category_id FK
+        VARCHAR title
+        TEXT description
+        VARCHAR job_type
+        VARCHAR experience_level
+        VARCHAR location_type
+        VARCHAR location_city
+        INTEGER salary_min
+        INTEGER salary_max
+        BOOLEAN is_salary_visible
+        VARCHAR status
+    }
+    APPLICATIONS {
+        VARCHAR id PK
+        VARCHAR user_id FK
+        VARCHAR job_id FK
+        VARCHAR status
+    }
+    BOOKMARKS {
+        VARCHAR id PK
+        VARCHAR user_id FK
+        VARCHAR job_id FK
+    }
+    AUTHENTICATIONS {
+        TEXT token PK
+    }
+    DOCUMENTS {
+        VARCHAR id PK
+        VARCHAR user_id FK
+        VARCHAR filename
+        VARCHAR path
+    }

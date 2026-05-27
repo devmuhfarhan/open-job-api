@@ -1,0 +1,85 @@
+====================================================
+  CARA MENJALANKAN OPENJOB API & CONSUMER
+====================================================
+
+Selamat datang di OpenJob! Proyek ini terdiri dari dua bagian utama:
+1. OpenJob API (RESTful API Server) - Lokasi: OpenJob/api/
+2. OpenJob Consumer (RabbitMQ Email Consumer) - Lokasi: OpenJob/consumer/
+
+Ikuti langkah-langkah di bawah ini untuk menjalankan proyek secara lokal.
+
+----------------------------------------------------
+LANGKAH 1: PRASYARAT
+----------------------------------------------------
+Sebelum memulai, pastikan Anda telah menginstal aplikasi berikut:
+1. Node.js (v18 ke atas direkomendasikan)
+2. PostgreSQL
+3. RabbitMQ (Dibutuhkan untuk sistem antrean/notification consumer)
+
+----------------------------------------------------
+LANGKAH 2: CARA MENJALANKAN API (OpenJob/api)
+----------------------------------------------------
+1. Pindah ke direktori API:
+   cd OpenJob/api
+
+2. Instal dependensi:
+   npm install
+
+3. Pengaturan Database PostgreSQL:
+   - Buat database kosong baru dengan nama `openjob_api`
+     (Perintah SQL: CREATE DATABASE openjob_api;)
+
+4. Pengaturan Variabel Lingkungan (.env):
+   - Salin file `.env.example` menjadi `.env`
+   - Sesuaikan konfigurasi PostgreSQL Anda. Contoh default:
+     PGUSER=postgres
+     PGPASSWORD=postgres
+     PGDATABASE=openjob_api
+     PGHOST=localhost
+     PGPORT=5432
+     
+     # Konfigurasi RabbitMQ (opsional jika default)
+     RABBITMQ_URL=amqp://localhost
+
+5. Jalankan Migrasi Database:
+   npm run migrate up
+
+6. Jalankan Server API:
+   - Mode Development:
+     npm run start:dev
+   - Mode Production:
+     npm start
+
+   API Server akan berjalan di http://localhost:3000
+
+----------------------------------------------------
+LANGKAH 3: CARA MENJALANKAN CONSUMER (OpenJob/consumer)
+----------------------------------------------------
+1. Pindah ke direktori Consumer:
+   cd OpenJob/consumer
+
+2. Instal dependensi:
+   npm install
+
+3. Pengaturan Variabel Lingkungan (.env):
+   - Salin file `.env.example` menjadi `.env`
+   - Sesuaikan konfigurasi koneksi RabbitMQ dan SMTP email:
+     RABBITMQ_URL=amqp://localhost
+     SMTP_HOST=sandbox.smtp.mailtrap.io
+     SMTP_PORT=2525
+     SMTP_USER=your_mailtrap_user
+     SMTP_PASS=your_mailtrap_password
+     MAIL_FROM="OpenJob" <noreply@openjob.com>
+     NOTIFY_EMAIL=applicant@example.com
+
+4. Jalankan Consumer:
+   npm start
+
+   Consumer akan mendengarkan antrean "application:notification" dan mengirimkan email saat ada pendaftaran lamaran baru.
+
+----------------------------------------------------
+LANGKAH 4: PENGUJIAN DENGAN POSTMAN (NEWMAN)
+----------------------------------------------------
+Newman test suite (V1 dan V2) dapat ditemukan di direktori `OpenJob/api/postman-test`.
+Hasil pengujian terbaru disimpan di folder `OpenJob/api/test-result`.
+
